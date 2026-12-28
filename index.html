@@ -541,4 +541,108 @@
           <tr><td>M</td><td>—</td><td>—</td><td>—</td></tr>
           <tr><td>L</td><td>—</td><td>—</td><td>—</td></tr>
           <tr><td>XL</td><td>—</td><td>—</td><td>—</td></tr>
-   
+             <tr><td>2XL</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Measurements pending — DM us your usual size on WhatsApp and we’ll advise.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>How to Order</h2></div>
+    <div class="steps">
+      <div class="step"><span>01</span><h4>Pick your set</h4><p>Choose the Black Set or a Basic Top Set, plus your colour and top style.</p></div>
+      <div class="step"><span>02</span><h4>Message on WhatsApp</h4><p>Send your set, colour, size, and delivery address.</p></div>
+      <div class="step"><span>03</span><h4>Pay by transfer</h4><p>Order is confirmed once bank transfer clears.</p></div>
+      <div class="step"><span>04</span><h4>Delivery</h4><p>Lagos 2–3 days after payment. Nationwide 2 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>FAQ</h2></div>
+    <details open><summary>How do I order?</summary><p>Message us on WhatsApp with your set, colour, top style, and size. We confirm availability, then send bank details.</p></details>
+    <details><summary>How do I pay?</summary><p>Bank transfer. Your order is confirmed once payment clears.</p></details>
+    <details><summary>How long does delivery take?</summary><p>Lagos: 2–3 days after payment. Outside Lagos: 2 days.</p></details>
+    <details><summary>How much is delivery?</summary><p>Outside Lagos, delivery is ₦4,000. Lagos delivery: free / confirm amount.</p></details>
+    <details><summary>What sizes do you have?</summary><p>S, M, L, XL, 2XL. See the size guide above.</p></details>
+    <details><summary>Is it unisex?</summary><p>Yes. The jogger jorts are unisex. Tops come as a regular T-shirt for men or a cropped basic top for women.</p></details>
+    <details><summary>What’s the fabric?</summary><p>High-quality cotton — thick and long-lasting. Ask us on WhatsApp for fabric close-ups.</p></details>
+    <details><summary>Will you restock?</summary><p>Yes. OBX 2.0 will be restocked. Message us on WhatsApp to hear first.</p></details>
+    <details><summary>Can I exchange?</summary><p>Exchanges accepted within 24 hours of delivery. Item must be unworn — confirm terms on WhatsApp.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>OBX 2.0. Live 24 December.</h2>
+    <div class="slogan">Simple pieces. Bigger energy. OBXESSED.</div>
+    <p>Lagos in 2–3 days. Nationwide in 2.</p>
+    <a href="#order" class="btn btn-primary">Order on WhatsApp</a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© OBXESSED (OBX) · Lagos, Nigeria</div>
+  <div><a href="https://instagram.com/obxes_sed" target="_blank" rel="noopener">Instagram @obxes_sed</a></div>
+</footer>
+
+<script>
+  const CONFIG = {
+    whatsappNumber: "2347039782265",
+    lagosDeliveryFee: 0,
+    nationwideDeliveryFee: 4000,
+    prices: { black: 25000, basic: 20000 }
+  };
+
+  const setEl = document.getElementById('set');
+  const colourField = document.getElementById('colourField');
+  const colourEl = document.getElementById('colour');
+  const deliveryEl = document.getElementById('delivery');
+  const totalEl = document.getElementById('total');
+
+  function currentTotal(){
+    const price = CONFIG.prices[setEl.value] || 0;
+    const del = deliveryEl.value === 'nationwide' ? CONFIG.nationwideDeliveryFee : CONFIG.lagosDeliveryFee;
+    return price + del;
+  }
+
+  function updateBuilder(){
+    if(setEl.value === 'black'){
+      colourField.style.display = 'none';
+    } else {
+      colourField.style.display = 'block';
+    }
+    totalEl.textContent = '₦' + currentTotal().toLocaleString('en-NG');
+  }
+
+  function selectAndBuild(type){
+    setEl.value = type;
+    updateBuilder();
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+  }
+
+  function sendOrder(){
+    const setLabel = setEl.value === 'black' ? 'Black Set (₦25,000)' : 'Basic Top Set (₦20,000)';
+    const colour = setEl.value === 'black' ? 'Black' : colourEl.value;
+    const topType = document.getElementById('topType').value;
+    const size = document.getElementById('size').value;
+    const delivery = deliveryEl.value === 'lagos' ? 'Lagos' : 'Outside Lagos (₦4,000)';
+    const msg = 'Hi OBX 👋 I want to order from OBX 2.0.\n' +
+      'Set: ' + setLabel + '\n' +
+      'Colour: ' + colour + '\n' +
+      'Top style: ' + topType + '\n' +
+      'Size: ' + size + '\n' +
+      'Delivery: ' + delivery + '\n' +
+      'Total: ₦' + currentTotal().toLocaleString('en-NG') + '\n' +
+      'My delivery address: [type your address here]';
+    window.location.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(msg);
+  }
+
+  updateBuilder();
+</script>
+</body>
+</html>
